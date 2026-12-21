@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+
+  <!-- Relative paths keep the site working locally and on GitHub Pages -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Decorative atmospheric background: hill photo, sun, moon, clouds, fog, and dew -->
+  <div class="weather-bg" aria-hidden="true">
+    <!-- Semi-transparent hill landscape image (relative path for GitHub Pages) -->
+    <div class="bg-hill-image"></div>
+    <div class="bg-tint"></div>
+
+    <!-- Sun (warm orange glow) on the left -->
+    <div class="sun">
+      <div class="sun-rays"></div>
+      <div class="sun-core"></div>
+    </div>
+
+    <!-- Moon (cool cyan-white crescent) on the right -->
+    <div class="moon">
+      <div class="moon-halo"></div>
+      <div class="moon-crescent"></div>
+    </div>
+
+    <!-- Drifting layered clouds travelling across the sky and through the hill ridge -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+
+    <!-- Soft drifting fog banks rolling across the cliffs and forest slope -->
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div class="fog fog-3"></div>
+
+    <!-- Glistening dew droplets resting softly around the viewport edges -->
+    <div class="dew-layer">
+      <span class="dew-drop dew-1"></span>
+      <span class="dew-drop dew-2"></span>
+      <span class="dew-drop dew-3"></span>
+      <span class="dew-drop dew-4"></span>
+      <span class="dew-drop dew-5"></span>
+      <span class="dew-drop dew-6"></span>
+      <span class="dew-drop dew-7"></span>
+      <span class="dew-drop dew-8"></span>
+      <span class="dew-drop dew-9"></span>
+      <span class="dew-drop dew-10"></span>
+      <span class="dew-drop dew-11"></span>
+      <span class="dew-drop dew-12"></span>
+    </div>
+  </div>
+
+  <!-- Main wrapper that centres the converter card on the screen -->
+  <main class="page">
+    <section class="card" aria-labelledby="converter-title">
+      <header class="card-header">
+        <!-- Decorative thermometer icon -->
+        <div class="icon-badge" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+          </svg>
+        </div>
+
+        <h1 id="converter-title" class="title">Temperature Converter</h1>
+        <p class="instruction">
+          Enter a temperature value, select its unit, and click Convert (or press Enter)
+          to view all three scales at once.
+        </p>
+      </header>
+
+      <!-- novalidate disables default browser pop-ups so custom messages are used -->
+      <form id="converter-form" class="converter-form" novalidate>
+        <!-- Text input allows letters and symbols to be caught and explained clearly -->
+        <div class="field-group">
+          <label for="temperature-input" class="field-label">Temperature value</label>
+          <input
+            type="text"
+            id="temperature-input"
+            name="temperature"
+            class="text-input"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="e.g. 25, -40, 98.6"
+            aria-describedby="input-hint error-message"
+          >
+          <p id="input-hint" class="field-hint">
+            Supports negative numbers and decimals.
+          </p>
+        </div>
+
+        <!-- Dropdown for choosing the starting temperature unit -->
+        <div class="field-group">
+          <label for="unit-select" class="field-label">Input unit</label>
+          <select id="unit-select" name="unit" class="unit-select">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+
+        <!-- Submit button triggers conversion on click or Enter key -->
+        <button type="submit" id="convert-button" class="convert-btn">
+          Convert
+        </button>
+      </form>
+
+      <!-- Live region announces validation errors immediately to screen readers -->
+      <div
+        id="error-message"
+        class="error-area"
+        role="alert"
+        aria-live="assertive"
+      ></div>
+
+      <!-- Live region announces converted results politely to screen readers -->
+      <section
+        id="result-area"
+        class="result-area"
+        aria-label="Converted temperatures"
+        aria-live="polite"
+        aria-atomic="true"
+      ></section>
+    </section>
+  </main>
+</body>
+</html>

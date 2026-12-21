@@ -1,0 +1,762 @@
+/* ==========================================================
+   Colour Palette (CSS Custom Properties)
+   All theme colours are defined here for easy maintenance.
+   ========================================================== */
+:root {
+  --bg-page: #0B132B;
+  --bg-card: #1C2541;
+  --text-main: #FFFFFF;
+  --accent-orange: #FF6B00;
+  --button-text: #0B132B;
+  --result-highlight: #00C2D1;
+  --error-text: #FF8A8A;
+
+  /* Supporting transparency tokens derived from the palette above */
+  --text-subtle: rgba(255, 255, 255, 0.8);
+  --border-default: rgba(255, 255, 255, 0.25);
+  --surface-subtle: rgba(11, 19, 43, 0.65);
+  --result-surface: rgba(0, 194, 209, 0.1);
+  --result-border: rgba(0, 194, 209, 0.45);
+  --error-surface: rgba(255, 138, 138, 0.12);
+  --error-border: rgba(255, 138, 138, 0.55);
+  --accent-hover: #FF8124;
+  --accent-active: #E05E00;
+}
+
+/* ==========================================================
+   Global Reset & Base Styles
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================
+   Atmospheric Weather Background (Hill, Sun, Moon, Clouds, Fog, Dew)
+   Fixed behind the card with pointer-events disabled so it never
+   interferes with clicking, typing, or screen readers.
+   ========================================================== */
+.weather-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-page);
+}
+
+/* Semi-transparent hill photograph (tweak opacity here if desired) */
+.bg-hill-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("background-hill.jpg");
+  background-size: cover;
+  background-position: center 55%;
+  background-repeat: no-repeat;
+  opacity: 0.48;
+}
+
+/* Soft navy gradient veil to blend the hill smoothly with the theme */
+.bg-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255, 107, 0, 0.2), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(0, 194, 209, 0.2), transparent 34%),
+    linear-gradient(
+      180deg,
+      rgba(11, 19, 43, 0.52) 0%,
+      rgba(11, 19, 43, 0.22) 48%,
+      rgba(11, 19, 43, 0.62) 100%
+    );
+}
+
+/* --- Sun --- */
+.sun {
+  position: absolute;
+  top: 7%;
+  left: 6%;
+  width: 110px;
+  height: 110px;
+  animation: sunPulse 7s ease-in-out infinite;
+}
+
+.sun-core {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 38%,
+    #FFFFFF 0%,
+    #FFB15C 28%,
+    var(--accent-orange) 72%,
+    #C84B00 100%
+  );
+  box-shadow:
+    0 0 28px rgba(255, 107, 0, 0.7),
+    0 0 70px rgba(255, 107, 0, 0.35),
+    0 0 120px rgba(255, 107, 0, 0.18);
+}
+
+.sun-rays {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 107, 0, 0.28) 0deg 8deg,
+    transparent 8deg 30deg
+  );
+  mask-image: radial-gradient(circle, transparent 34%, #000000 44%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, transparent 34%, #000000 44%, transparent 72%);
+  animation: sunRotate 48s linear infinite;
+}
+
+/* --- Moon --- */
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  width: 88px;
+  height: 88px;
+  animation: moonFloat 8s ease-in-out infinite;
+}
+
+.moon-halo {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 194, 209, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+.moon-crescent {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: transparent;
+  /* Box-shadow carves a crisp crescent with sharp tips */
+  box-shadow: -18px 10px 0 0 #FFFFFF;
+  filter:
+    drop-shadow(0 0 12px rgba(0, 194, 209, 0.65))
+    drop-shadow(0 0 28px rgba(0, 194, 209, 0.32));
+  transform: rotate(-18deg);
+}
+
+/* --- Clouds --- */
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  filter: blur(1px);
+  will-change: transform;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud-1 {
+  top: 15%;
+  left: -200px;
+  width: 170px;
+  height: 44px;
+  opacity: 0.72;
+  animation: cloudDrift 46s linear infinite;
+  animation-delay: -10s;
+}
+.cloud-1::before {
+  width: 68px;
+  height: 68px;
+  top: -34px;
+  left: 26px;
+}
+.cloud-1::after {
+  width: 54px;
+  height: 54px;
+  top: -24px;
+  right: 26px;
+}
+
+.cloud-2 {
+  top: 40%;
+  left: -240px;
+  width: 240px;
+  height: 58px;
+  opacity: 0.58;
+  filter: blur(2.5px);
+  animation: cloudDrift 56s linear infinite;
+  animation-delay: -30s;
+}
+.cloud-2::before {
+  width: 88px;
+  height: 88px;
+  top: -42px;
+  left: 36px;
+}
+.cloud-2::after {
+  width: 68px;
+  height: 68px;
+  top: -30px;
+  right: 36px;
+}
+
+.cloud-3 {
+  top: 48%;
+  left: -220px;
+  width: 210px;
+  height: 48px;
+  opacity: 0.5;
+  filter: blur(3px);
+  animation: cloudDrift 48s linear infinite;
+  animation-delay: -16s;
+}
+.cloud-3::before {
+  width: 72px;
+  height: 72px;
+  top: -34px;
+  left: 28px;
+}
+.cloud-3::after {
+  width: 58px;
+  height: 58px;
+  top: -26px;
+  right: 28px;
+}
+
+.cloud-4 {
+  top: 8%;
+  left: -160px;
+  width: 130px;
+  height: 34px;
+  opacity: 0.4;
+  animation: cloudDrift 70s linear infinite;
+  animation-delay: -50s;
+}
+.cloud-4::before {
+  width: 50px;
+  height: 50px;
+  top: -24px;
+  left: 20px;
+}
+.cloud-4::after {
+  width: 40px;
+  height: 40px;
+  top: -18px;
+  right: 18px;
+}
+
+/* Low ridge cloud drifting straight through the cliff gap and forest top */
+.cloud-5 {
+  top: 56%;
+  left: -260px;
+  width: 260px;
+  height: 56px;
+  opacity: 0.46;
+  filter: blur(4px);
+  animation: cloudDrift 64s linear infinite;
+  animation-delay: -42s;
+}
+.cloud-5::before {
+  width: 92px;
+  height: 92px;
+  top: -40px;
+  left: 40px;
+}
+.cloud-5::after {
+  width: 72px;
+  height: 72px;
+  top: -30px;
+  right: 38px;
+}
+
+/* --- Fog (rolls across the cliff ridge and through the forested slope) --- */
+.fog {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.fog-1 {
+  top: 40%;
+  height: 30vh;
+  min-height: 170px;
+  filter: blur(22px);
+  background:
+    radial-gradient(ellipse 36% 52% at 22% 58%, rgba(255, 255, 255, 0.24), transparent 72%),
+    radial-gradient(ellipse 42% 55% at 56% 50%, rgba(255, 255, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 38% 50% at 84% 60%, rgba(0, 194, 209, 0.16), transparent 72%);
+  animation: fogDriftOne 22s ease-in-out infinite alternate;
+}
+
+.fog-2 {
+  bottom: -8%;
+  height: 36vh;
+  min-height: 190px;
+  filter: blur(26px);
+  background:
+    radial-gradient(ellipse 48% 58% at 30% 78%, rgba(255, 255, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 42% 55% at 72% 74%, rgba(0, 194, 209, 0.18), transparent 70%),
+    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.12) 100%);
+  animation: fogDriftTwo 28s ease-in-out infinite alternate;
+}
+
+/* Wispy valley mist ribbon traveling continuously across the hill */
+.fog-3 {
+  top: 52%;
+  left: -50%;
+  width: 100%;
+  height: 22vh;
+  min-height: 120px;
+  filter: blur(18px);
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(255, 255, 255, 0.26), rgba(0, 194, 209, 0.08) 52%, transparent 76%);
+  animation: valleyFogPass 38s linear infinite;
+}
+
+/* --- Dew Droplets --- */
+.dew-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.dew-drop {
+  position: absolute;
+  border-radius: 50% 50% 52% 48%;
+  /* Translucent sphere with crisp upper specular highlight and lower refraction */
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.28) 18%, transparent 32%),
+    radial-gradient(circle at 68% 76%, rgba(0, 194, 209, 0.52) 0%, rgba(0, 194, 209, 0.12) 45%, transparent 72%),
+    rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset -1px -2px 4px rgba(0, 194, 209, 0.35),
+    0 2px 10px rgba(0, 194, 209, 0.2);
+  animation: dewShimmer 5.5s ease-in-out infinite;
+}
+
+.dew-1  { left: 6%;  bottom: 14%; width: 18px; height: 18px; animation-delay: 0s; }
+.dew-2  { left: 11%; bottom: 24%; width: 11px; height: 11px; animation-delay: 1.2s; }
+.dew-3  { left: 17%; bottom: 9%;  width: 14px; height: 14px; animation-delay: 2.4s; }
+.dew-4  { left: 26%; bottom: 16%; width: 9px;  height: 9px;  animation-delay: 0.7s; }
+.dew-5  { left: 8%;  top: 46%;    width: 13px; height: 13px; animation-delay: 3.1s; }
+.dew-6  { left: 19%; top: 62%;    width: 8px;  height: 8px;  animation-delay: 1.9s; }
+.dew-7  { right: 7%;  bottom: 13%; width: 20px; height: 20px; animation-delay: 0.5s; }
+.dew-8  { right: 14%; bottom: 22%; width: 12px; height: 12px; animation-delay: 2.8s; }
+.dew-9  { right: 22%; bottom: 8%;  width: 15px; height: 15px; animation-delay: 1.5s; }
+.dew-10 { right: 10%; top: 44%;    width: 10px; height: 10px; animation-delay: 3.6s; }
+.dew-11 { right: 18%; top: 60%;    width: 14px; height: 14px; animation-delay: 2.1s; }
+.dew-12 { left: 48%;  bottom: 5%;  width: 12px; height: 12px; animation-delay: 4.0s; }
+
+/* --- Weather Background Animations --- */
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.94; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes sunRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 420px)); }
+}
+
+@keyframes fogDriftOne {
+  from { transform: translateX(-6%) scaleY(1); opacity: 0.72; }
+  to   { transform: translateX(6%) scaleY(1.08); opacity: 0.96; }
+}
+
+@keyframes fogDriftTwo {
+  from { transform: translateX(5%) scaleY(1.05); opacity: 0.62; }
+  to   { transform: translateX(-5%) scaleY(0.96); opacity: 0.88; }
+}
+
+@keyframes valleyFogPass {
+  from { transform: translateX(-20%); opacity: 0.35; }
+  20%  { opacity: 0.88; }
+  80%  { opacity: 0.85; }
+  to   { transform: translateX(170%); opacity: 0.25; }
+}
+
+@keyframes dewShimmer {
+  0%, 100% { opacity: 0.58; transform: scale(1); }
+  50%      { opacity: 0.98; transform: scale(1.1); }
+}
+
+/* ==========================================================
+   Page & Card Layout
+   ========================================================== */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.icon-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background-color: rgba(255, 107, 0, 0.16);
+  border: 1px solid rgba(255, 107, 0, 0.5);
+  color: var(--accent-orange);
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.instruction {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-subtle);
+}
+
+/* ==========================================================
+   Form Controls
+   ========================================================== */
+.converter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.text-input,
+.unit-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  border: 2px solid var(--border-default);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Custom dropdown arrow using an inline SVG data URI */
+.unit-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 16px;
+}
+
+.unit-select option {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-subtle);
+}
+
+/* Hover and keyboard focus states for form fields */
+.text-input:hover,
+.unit-select:hover {
+  border-color: var(--accent-orange);
+}
+
+.text-input:focus-visible,
+.unit-select:focus-visible {
+  outline: 3px solid var(--result-highlight);
+  outline-offset: 2px;
+  border-color: var(--result-highlight);
+}
+
+/* Error border state when validation fails */
+.text-input[aria-invalid="true"] {
+  border-color: var(--error-text);
+}
+
+/* ==========================================================
+   Convert Button
+   ========================================================== */
+.convert-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 0.25rem;
+  padding: 0.8rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--button-text);
+  background-color: var(--accent-orange);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.convert-btn:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.convert-btn:active {
+  background-color: var(--accent-active);
+  transform: translateY(0);
+}
+
+.convert-btn:focus-visible {
+  outline: 3px solid var(--result-highlight);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   Error Area
+   ========================================================== */
+.error-area {
+  min-height: 0;
+  color: var(--error-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Visual box appears only when an error message is shown */
+.error-area.is-visible {
+  margin-top: 1.15rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--error-surface);
+  border: 1px solid var(--error-border);
+  border-radius: 10px;
+}
+
+/* ==========================================================
+   Result Area
+   ========================================================== */
+.result-area {
+  min-height: 0;
+}
+
+.result-area.is-visible {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.result-heading {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
+
+.result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.result-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--surface-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+}
+
+/* Subtle accent on the row that matches the user's chosen input unit */
+.result-item.is-source {
+  background-color: var(--result-surface);
+  border-color: var(--result-border);
+}
+
+.result-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.result-unit-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.result-source-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-orange);
+  letter-spacing: 0.02em;
+}
+
+.result-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--result-highlight);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* ==========================================================
+   Responsive Adjustments (supports narrow 320px viewports)
+   ========================================================== */
+@media (max-width: 400px) {
+  .sun {
+    top: 2%;
+    left: -10px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .sun-core {
+    inset: 16px;
+  }
+
+  .moon {
+    top: 2.5%;
+    right: 2px;
+    width: 66px;
+    height: 66px;
+  }
+
+  .moon-crescent {
+    box-shadow: -14px 8px 0 0 #FFFFFF;
+  }
+
+  .page {
+    padding: 0.75rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .instruction {
+    font-size: 0.9rem;
+  }
+
+  .result-item {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .result-value {
+    font-size: 1.12rem;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .text-input,
+  .unit-select,
+  .convert-btn {
+    transition: none;
+  }
+
+  .convert-btn:hover {
+    transform: none;
+  }
+
+  .sun,
+  .sun-rays,
+  .moon,
+  .cloud,
+  .fog,
+  .dew-drop {
+    animation: none;
+  }
+}
