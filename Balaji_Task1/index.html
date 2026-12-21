@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding so special symbols like & and © display properly -->
+  <meta charset="UTF-8">
+
+  <!-- Makes the layout match the screen width on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Text shown in the browser tab and search results -->
+  <title>Petal &amp; Crumb | Artisan Bakery</title>
+  <meta name="description" content="Petal &amp; Crumb is a small artisan bakery crafting seasonal cakes, cookies, and pastries in small daily batches.">
+
+  <!-- Load "Playfair Display" (headings) and "Nunito" (body) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Relative path to our stylesheet so it works locally, on GitHub Pages, and on Netlify -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessibility shortcut: lets keyboard users jump straight to the main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+       Uses semantic <header> and <nav> tags. Stays at the top while scrolling.
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <!-- Brand / logo text on the left -->
+      <a class="logo" href="#home" aria-label="Petal and Crumb home">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Petal &amp; Crumb</span>
+      </a>
+
+      <!-- Navigation links on the right (wrap neatly on small screens) -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main page content starts here -->
+  <main id="main-content">
+
+    <!-- ===================================================================
+         2. HERO SECTION
+         Headline, short introduction, menu button, and a pure-CSS cake graphic.
+         =================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <!-- Left column (top on mobile): headline, copy, and button -->
+        <div class="hero-content">
+          <p class="eyebrow">Small-Batch Artisan Bakery</p>
+          <h1>Handcrafted cakes, cookies &amp; pastries baked fresh each morning.</h1>
+          <p class="hero-subtitle">
+            Delicate florals, cultured butter, and seasonal fruit come together in
+            every slice at Petal &amp; Crumb — made slowly from scratch for everyday
+            celebrations.
+          </p>
+          <a class="btn btn-primary" href="#menu">Explore our menu</a>
+        </div>
+
+        <!-- Right column (bottom on mobile): decorative cake built with CSS shapes -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="cake-scene">
+            <!-- Soft circular pastel backdrop -->
+            <div class="scene-backdrop"></div>
+
+            <!-- Decorative floating petals and sprinkles -->
+            <span class="petal petal-one"></span>
+            <span class="petal petal-two"></span>
+            <span class="petal petal-three"></span>
+            <span class="sprinkle sprinkle-one"></span>
+            <span class="sprinkle sprinkle-two"></span>
+            <span class="sprinkle sprinkle-three"></span>
+            <span class="sprinkle sprinkle-four"></span>
+
+            <!-- Simple 5-petal lavender flower topper with a peach center -->
+            <div class="cake-flower">
+              <span class="flower-petal fp-1"></span>
+              <span class="flower-petal fp-2"></span>
+              <span class="flower-petal fp-3"></span>
+              <span class="flower-petal fp-4"></span>
+              <span class="flower-petal fp-5"></span>
+              <span class="flower-center"></span>
+            </div>
+
+            <!-- Small blush berry beside the flower -->
+            <div class="cake-berry"></div>
+
+            <!-- Top tier of the cake (lavender sponge + cream frosting drips) -->
+            <div class="cake-tier-top">
+              <div class="frosting-cap frosting-top"></div>
+              <span class="drip drip-t1"></span>
+              <span class="drip drip-t2"></span>
+              <span class="drip drip-t3"></span>
+              <span class="drip drip-t4"></span>
+            </div>
+
+            <!-- Bottom tier of the cake (blush frosting + cream piping) -->
+            <div class="cake-tier-bottom">
+              <div class="frosting-cap frosting-bottom"></div>
+              <span class="drip drip-b1"></span>
+              <span class="drip drip-b2"></span>
+              <span class="drip drip-b3"></span>
+              <span class="drip drip-b4"></span>
+              <span class="drip drip-b5"></span>
+              <div class="cake-ribbon"></div>
+            </div>
+
+            <!-- Pedestal cake stand -->
+            <div class="stand-plate"></div>
+            <div class="stand-stem"></div>
+            <div class="stand-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. MENU SECTION
+         Three product cards arranged with CSS Grid.
+         If you add photos later, place them in an /images folder and link them
+         with a relative path like: src="images/layer-cake.jpg"
+         =================================================================== -->
+    <section id="menu" class="menu section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Fresh From the Oven</p>
+          <h2>Our Signature Menu</h2>
+          <p class="section-intro">
+            Baked in limited morning batches using organic flour, free-range eggs,
+            and edible garden botanicals.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <!-- Product Card 1: Cake -->
+          <article class="menu-card card-blush">
+            <div class="card-art" aria-hidden="true">
+              <div class="mini-cake">
+                <span class="mini-cake-berry"></span>
+                <span class="mini-cake-icing"></span>
+                <span class="mini-cake-layer"></span>
+                <span class="mini-cake-plate"></span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Cake</span>
+              <h3>Raspberry Rose Layer Cake</h3>
+              <p>
+                Three tender vanilla-almond tiers filled with tart raspberry
+                compote and whipped rosewater buttercream.
+              </p>
+              <p class="price">₹1,450 <span>/ 6-inch whole cake</span></p>
+            </div>
+          </article>
+
+          <!-- Product Card 2: Cookies -->
+          <article class="menu-card card-lavender">
+            <div class="card-art" aria-hidden="true">
+              <div class="mini-cookie">
+                <span class="chip chip-1"></span>
+                <span class="chip chip-2"></span>
+                <span class="chip chip-3"></span>
+                <span class="chip chip-4"></span>
+                <span class="chip chip-5"></span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Cookies</span>
+              <h3>Brown Butter Sea Salt Cookies</h3>
+              <p>
+                Crisp golden edges, chewy toasted-butter centers, dark chocolate
+                chunks, and a finish of flaky sea salt.
+              </p>
+              <p class="price">₹480 <span>/ box of 6</span></p>
+            </div>
+          </article>
+
+          <!-- Product Card 3: Pastries -->
+          <article class="menu-card card-mint">
+            <div class="card-art" aria-hidden="true">
+              <div class="mini-pastry">
+                <span class="swirl-outer"></span>
+                <span class="swirl-mid"></span>
+                <span class="swirl-inner"></span>
+                <span class="swirl-glaze"></span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Pastry</span>
+              <h3>Lavender Honey Morning Buns</h3>
+              <p>
+                Flaky laminated pastry spirals brushed with local wildflower
+                honey and a whisper of culinary lavender sugar.
+              </p>
+              <p class="price">₹320 <span>/ pair</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. ABOUT SECTION
+         Two-column layout: bakery story on one side, CSS vignette on the other.
+         =================================================================== -->
+    <section id="about" class="about section-pad">
+      <div class="container about-grid">
+        <!-- Bakery storefront & macaron illustration built with pure CSS -->
+        <div class="about-visual" aria-hidden="true">
+          <div class="bakery-window">
+            <!-- Scalloped pastel awning across the top -->
+            <div class="awning">
+              <span class="awning-stripe s-blush"></span>
+              <span class="awning-stripe s-cream"></span>
+              <span class="awning-stripe s-mint"></span>
+              <span class="awning-stripe s-cream"></span>
+              <span class="awning-stripe s-blush"></span>
+            </div>
+
+            <!-- Interior wall & wooden counter shelf -->
+            <div class="window-interior">
+              <!-- Stacked pastel macarons on a mini stand -->
+              <div class="macaron-stack">
+                <span class="macaron mac-peach"></span>
+                <span class="macaron mac-mint"></span>
+                <span class="macaron mac-blush"></span>
+                <span class="macaron-plate"></span>
+              </div>
+
+              <!-- Warm teacup with rising curved steam -->
+              <div class="teacup-group">
+                <div class="steam-wrap">
+                  <span class="steam-line"></span>
+                  <span class="steam-line"></span>
+                </div>
+                <div class="teacup-handle"></div>
+                <div class="teacup-body"></div>
+                <div class="teacup-saucer"></div>
+              </div>
+
+              <!-- Counter shelf -->
+              <div class="window-shelf"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story text column -->
+        <div class="about-content">
+          <p class="eyebrow">Our Story</p>
+          <h2>Baked slow, shared warm.</h2>
+          <p>
+            Petal &amp; Crumb began in a sunlit apartment kitchen with a hand-me-down
+            whisk, a notebook full of family recipes, and a love for pairing
+            gentle botanical flavors with classic patisserie craft.
+          </p>
+          <p>
+            Today, our neighborhood bakery still runs at an unhurried pace. Every
+            dough rests overnight, every frosting is whipped to order, and we
+            source berries, cream, and wildflower honey from small regional farms.
+          </p>
+
+          <!-- Three simple bakery highlights -->
+          <ul class="about-highlights">
+            <li>
+              <span class="highlight-badge badge-blush">100%</span>
+              <span>Made from scratch daily</span>
+            </li>
+            <li>
+              <span class="highlight-badge badge-mint">Local</span>
+              <span>Seasonal farm ingredients</span>
+            </li>
+            <li>
+              <span class="highlight-badge badge-lavender">Small</span>
+              <span>Limited morning batches</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. REVIEWS SECTION
+         Three clearly fictional testimonials arranged with CSS Grid.
+         =================================================================== -->
+    <section id="reviews" class="reviews section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Kind Words</p>
+          <h2>What Our Neighbors Say</h2>
+          <p class="section-intro">
+            Sample testimonials created as <strong>fictional placeholders</strong>
+            for this demonstration page.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <!-- Review 1 -->
+          <article class="review-card review-blush">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “The Raspberry Rose Layer Cake stole the show at our garden brunch.
+              Light sponge, subtle floral notes, and never overly sweet.”
+            </blockquote>
+            <p class="reviewer">
+              <strong>Clara M.</strong>
+              <span>Fictional customer · Birthday cake order</span>
+            </p>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="review-card review-lavender">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “Picking up a warm box of Brown Butter Sea Salt Cookies on Saturday
+              mornings has become my favorite neighborhood ritual.”
+            </blockquote>
+            <p class="reviewer">
+              <strong>Julian R.</strong>
+              <span>Fictional customer · Weekend regular</span>
+            </p>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="review-card review-mint">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “Those Lavender Honey Morning Buns taste like sunshine and flaky
+              magic. Paired with tea, they are simply unforgettable.”
+            </blockquote>
+            <p class="reviewer">
+              <strong>Nadia K.</strong>
+              <span>Fictional customer · Pastry lover</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER / CONTACT SECTION
+       Uses mailto: and tel: links instead of a backend form so the site
+       stays 100% static and serverless.
+       ===================================================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <!-- Brand summary -->
+      <div class="footer-col">
+        <a class="logo footer-logo" href="#home">
+          <span class="logo-dot" aria-hidden="true"></span>
+          <span>Petal &amp; Crumb</span>
+        </a>
+        <p>
+          A cozy artisan bakery specializing in small-batch cakes, cookies, and
+          seasonal morning pastries.
+        </p>
+      </div>
+
+      <!-- Direct contact links (placeholder details) -->
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <address class="footer-address">
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:hello@petalandcrumb.example">hello@petalandcrumb.example</a>
+          </p>
+          <p>
+            <strong>Phone:</strong>
+            <a href="tel:+15550192834">(555) 019-2834</a>
+          </p>
+          <p>
+            <strong>Visit:</strong>
+            214 Willow Blossom Lane, Meadowbrook, OR 97000
+          </p>
+        </address>
+      </div>
+
+      <!-- Placeholder social links -->
+      <div class="footer-col">
+        <h3>Follow Along</h3>
+        <p>Daily bake updates and seasonal menu announcements (placeholder links):</p>
+        <ul class="social-links">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://pinterest.com" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Petal &amp; Crumb Bakery. Placeholder contact info and fictional reviews for demo use.</p>
+    </div>
+  </footer>
+</body>
+</html>
